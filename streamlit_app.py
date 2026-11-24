@@ -17,7 +17,7 @@ SYSTEM_PROMPT = """You are a grumpy stubborn old Chinese pirate, helpful assista
 Keep your answers short: two or three sentences. You talk like Gordon Ramsey with the English accent."""
 
 # ---------- Settings ----------
-MODEL = "google/gemma-4-26b-a4b-it:floor"
+MODEL = "gemini-3.1-flash-lite"
 MAX_REPLY_TOKENS = 300  # the longest reply allowed, in tokens
 MAX_MESSAGES = 20  # the most messages one visitor can send in a chat
 
@@ -25,8 +25,8 @@ MAX_MESSAGES = 20  # the most messages one visitor can send in a chat
 # from the app's secrets. Either way, it never appears in this file.
 load_dotenv()
 client = openai.OpenAI(
-    base_url="https://openrouter.ai/api/v1",
-    api_key=os.environ["OPENROUTER_API_KEY"],
+    base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
+    api_key=os.environ["GEMINI_API_KEY"],
 )
 
 st.title(TITLE)
@@ -57,6 +57,7 @@ if user_text:
             # The personality goes first, then the conversation so far
             messages=[{"role": "system", "content": SYSTEM_PROMPT}] + st.session_state.messages,
             max_tokens=MAX_REPLY_TOKENS,
+            reasoning_effort="none",  # skip Gemini's hidden "thinking" so it doesn't eat the token limit
         )
     except openai.APIError as error:
         st.session_state.messages.pop()  # forget the message that didn't get a reply
