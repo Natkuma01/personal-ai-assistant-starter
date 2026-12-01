@@ -40,7 +40,7 @@ TEST_INPUTS = [
 load_dotenv()
 client = openai.OpenAI(
     base_url="https://api.groq.com/openai/v1",
-    api_key=os.environ["OPENROUTER_API_KEY"],
+    api_key=os.environ["GROQ_API_KEY"],
 )
 
 

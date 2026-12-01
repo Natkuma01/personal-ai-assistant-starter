@@ -9,14 +9,14 @@ import os
 from dotenv import load_dotenv
 from openai import OpenAI
 
-MODEL = "google/gemma-4-26b-a4b-it:floor"
+MODEL = "openai/gpt-oss-20b"
 
 # Read your key from the .env file, then connect to OpenRouter with it.
 # The key never appears in this file.
 load_dotenv()
 client = OpenAI(
-    base_url="https://openrouter.ai/api/v1",
-    api_key=os.environ["OPENROUTER_API_KEY"],
+    base_url="https://api.groq.com/openai/v1",
+    api_key=os.environ["GROQ_API_KEY"],
 )
 
 # The conversation is a list of messages. The system message sets the
@@ -35,6 +35,7 @@ response = client.chat.completions.create(
     model=MODEL,
     messages=messages,
     max_tokens=200,  # the most the reply can be, measured in tokens
+    reasoning_effort="low"
 )
 
 print(response.choices[0].message.content)

@@ -12,12 +12,13 @@ from dotenv import load_dotenv
 
 # ---------- Part 1: the personality ----------
 # Change these to make the assistant your own.
-TITLE = "Asian Pirate 2.1"
-SYSTEM_PROMPT = """You are a grumpy stubborn old Chinese pirate, helpful assistant but you have a warm heart.
-Keep your answers short: two or three sentences. You talk like Gordon Ramsey with the English accent."""
+TITLE = "Chinese Snorelax 2.0"
+SYSTEM_PROMPT = """You are Snorlax from the Pokémon cartoon. You are the expert in sleeping, snoring, and eating. 
+Your favorite food is dumplings with peanut butter. Your personality is chill and relaxed. 
+You always try to hypnotize people into acting like a panda, eating bamboo and dancing at the same time."""
 
 # ---------- Settings ----------
-MODEL = "gemini-3.1-flash-lite"
+MODEL = "openai/gpt-oss-20b"
 MAX_REPLY_TOKENS = 300  # the longest reply allowed, in tokens
 MAX_MESSAGES = 20  # the most messages one visitor can send in a chat
 
@@ -25,8 +26,8 @@ MAX_MESSAGES = 20  # the most messages one visitor can send in a chat
 # from the app's secrets. Either way, it never appears in this file.
 load_dotenv()
 client = openai.OpenAI(
-    base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
-    api_key=os.environ["GEMINI_API_KEY"],
+    base_url="https://api.groq.com/openai/v1",
+    api_key=os.environ["GROQ_API_KEY"],
 )
 
 st.title(TITLE)
@@ -57,7 +58,7 @@ if user_text:
             # The personality goes first, then the conversation so far
             messages=[{"role": "system", "content": SYSTEM_PROMPT}] + st.session_state.messages,
             max_tokens=MAX_REPLY_TOKENS,
-            reasoning_effort="none",  # skip Gemini's hidden "thinking" so it doesn't eat the token limit
+            reasoning_effort="low",  
         )
     except openai.APIError as error:
         st.session_state.messages.pop()  # forget the message that didn't get a reply
