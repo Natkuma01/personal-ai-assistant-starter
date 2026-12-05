@@ -5,7 +5,6 @@ Run it from the terminal:
 """
 
 import os
-import random
 
 import openai
 import streamlit as st
@@ -34,22 +33,6 @@ client = openai.OpenAI(
 # not rushed, and see a few kind words before they even type.
 st.set_page_config(page_title=TITLE, page_icon="🌻", layout="centered")
 
-AFFIRMATIONS = [
-    "You don't have to have it all figured out today.",
-    "Rest is not quitting. It's how you get back up.",
-    "You've survived every hard day so far. That's a 100% record.",
-    "Small steps still move you forward.",
-    "Being gentle with yourself is a skill, and you're allowed to practice it.",
-    "Your feelings are real, and they will not last forever.",
-    "You matter more than you can see right now.",
-]
-
-STARTERS = [
-    ("🌧️ I'm having a hard day", "I'm having a really hard day and I feel down."),
-    ("💪 I need a pep talk", "Can you give me a pep talk? I need some encouragement."),
-    ("🎉 I want to share a win", "I want to share something good that happened to me today!"),
-]
-
 st.markdown(
     """
     <style>
@@ -73,10 +56,6 @@ st.markdown(
         padding: 1.3rem 1.4rem;
         box-shadow: 0 8px 24px rgba(224, 102, 58, 0.12);
     }
-    .st-key-welcome button {
-        border-radius: 999px; border: 2px solid #FFC59E; background: #FFFFFF; font-weight: 700;
-    }
-    .st-key-welcome button:hover { background: #FFE9C7; border-color: #FF8A5B; }
 
     [data-testid="stChatMessage"] {
         background: rgba(255, 255, 255, 0.8);
@@ -85,10 +64,6 @@ st.markdown(
         box-shadow: 0 4px 14px rgba(74, 59, 53, 0.06);
     }
 
-    .note-card {
-        background: #FFFFFF; border-radius: 18px; padding: 1rem; text-align: center;
-        font-size: 1.05rem; color: #5C4038; box-shadow: 0 4px 14px rgba(224, 102, 58, 0.15);
-    }
     .breathe-wrap { display: flex; flex-direction: column; align-items: center; margin: 0.6rem 0; }
     .breathe {
         width: 70px; height: 70px; border-radius: 50%;
@@ -103,17 +78,8 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-if "affirmation" not in st.session_state:
-    st.session_state.affirmation = random.choice(AFFIRMATIONS)
-
 # ---------- Sidebar: small comforts ----------
 with st.sidebar:
-    st.markdown("### 💌 A note for you")
-    st.markdown(f'<div class="note-card">{st.session_state.affirmation}</div>', unsafe_allow_html=True)
-    if st.button("Another kind note", use_container_width=True):
-        st.session_state.affirmation = random.choice(AFFIRMATIONS)
-        st.rerun()
-
     st.markdown("### 🫧 Breathe with me")
     st.markdown(
         '<div class="breathe-wrap"><div class="breathe"></div>'
@@ -127,9 +93,7 @@ with st.sidebar:
         st.rerun()
     st.markdown(
         '<p class="help-line">If you are in crisis or thinking about hurting yourself, '
-        "please reach out to someone right now. In the US, call or text <b>988</b>. "
-        'Elsewhere, <a href="https://findahelpline.com" target="_blank">findahelpline.com</a> '
-        "lists free, confidential lines.</p>",
+        "please reach out to someone right now. In the US, call or text <b>988</b>.</p>",
         unsafe_allow_html=True,
     )
 
@@ -153,22 +117,14 @@ if "messages" not in st.session_state:
     st.session_state.messages = []
 
 
-def use_starter(text):
-    st.session_state.starter = text
+# What the visitor just typed.
+user_text = st.chat_input("Tell me what's on your heart…")
 
-
-# What the visitor just sent: typed in the box, or tapped as a starter button.
-typed_text = st.chat_input("Tell me what's on your heart…")
-user_text = typed_text or st.session_state.pop("starter", None)
-
-# A friendly welcome with one-tap starters, shown only before the chat begins.
+# A friendly welcome, shown only before the chat begins.
 if not st.session_state.messages and not user_text:
     with st.container(key="welcome"):
         st.markdown("**Hi there, I'm really glad you stopped by. 💛**")
-        st.markdown("How are you feeling right now? Tap one, or just type whatever's on your mind.")
-        columns = st.columns(len(STARTERS))
-        for column, (label, text) in zip(columns, STARTERS):
-            column.button(label, on_click=use_starter, args=(text,), use_container_width=True)
+        st.markdown("How are you feeling right now? Type whatever's on your mind below.")
 
 for message in st.session_state.messages:
     st.chat_message(message["role"], avatar=AVATARS[message["role"]]).write(message["content"])
@@ -202,5 +158,5 @@ if user_text:
     st.chat_message("assistant", avatar=AVATARS["assistant"]).write(reply)
 
     # A little celebration when someone shares good news.
-    if user_text == STARTERS[2][1] or any(w in user_text.lower() for w in ["i did it", "i passed", "i got the job", "finally finished"]):
+    if any(w in user_text.lower() for w in ["i did it", "i passed", "i got the job", "finally finished"]):
         st.balloons()
