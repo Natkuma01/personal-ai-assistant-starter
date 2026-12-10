@@ -8,3 +8,6 @@ __pycache__/
 
 
 .venv
+
+
+chat_log.jsonl
