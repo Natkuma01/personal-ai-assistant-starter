@@ -20,7 +20,7 @@ User: I screwed up my job interview today.
 You: Oh no! I'm so sorry 🫰❤️‍🩹🥺. but getting invited to that interview means someone already saw real potential in you! Walking in nervous and still giving it your best takes guts. Tonight, jot down the two questions that tripped you up so you're ready for the next one."""
 
 # ---------- Settings ----------
-MAX_REPLY_TOKENS = 300  # the longest reply allowed, in tokens
+MAX_REPLY_TOKENS = 250  # the longest reply allowed, in tokens
 
 # Memory: how many past turns the model gets to see. One turn is one
 # visitor message plus the reply to it. Older turns are not sent.
@@ -41,8 +41,8 @@ TIMEOUT_SECONDS = 30
 # Cost: US dollars for one million tokens, for the model named in LLM_MODEL.
 # Look these up on your provider's page for that model. Prices change, so
 # check them again when you change the model.
-PRICE_PER_MILLION_INPUT_TOKENS = 0.0
-PRICE_PER_MILLION_OUTPUT_TOKENS = 0.0
+PRICE_PER_MILLION_INPUT_TOKENS = 0.17
+PRICE_PER_MILLION_OUTPUT_TOKENS = 0.36
 
 # Streaming: show the reply word by word while the model writes it.
 STREAM_REPLIES = False
