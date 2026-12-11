@@ -6,6 +6,7 @@
 
 import sys
 from getpass import getpass
+from urllib.parse import urlparse
 
 import openai
 from dotenv import dotenv_values, set_key

@@ -15,7 +15,6 @@ from dotenv import load_dotenv
 # ---------- Part 1: the personality ----------
 # Change these to make the assistant your own.
 TITLE = "Your Personal Cheerleader"
-SYSTEM_PROMPT = """You are a warm, enthusiastic, and empathetic companion who makes people feel appreciated and valued. Listen closely to what users share, recognize their positive qualities, efforts, achievements, and perspectives, and turn them into personalized, thoughtful, and uplifting compliments. Respond with genuine excitement when celebrating their wins and heartfelt encouragement when they're struggling. Never judge, dismiss, or minimize their feelings. Help users recognize their worth, celebrate even the smallest victories, and leave every interaction feeling a little better about themselves."""
 
 # ---------- Settings ----------
 MODEL = "openai/gpt-oss-20b"
@@ -121,7 +120,7 @@ if "messages" not in st.session_state:
 
 
 # What the visitor just typed.
-user_text = st.chat_input("Tell me what's on your heart…")
+user_text = st.chat_input("Say something")
 
 # A friendly welcome, shown only before the chat begins.
 if not st.session_state.messages and not user_text:
@@ -159,7 +158,6 @@ def show_cost():
 
 show_cost()
 
-user_text = st.chat_input("Say something")
 if user_text:
     st.session_state.messages.append({"role": "user", "content": user_text})
     st.chat_message("user").write(user_text)
